@@ -109,8 +109,8 @@ def build_profile(checkpoint_root: str) -> Profile:
         tile_detector={
             "checkpoint": f"{root}/defect/segment/weights/BR-C/dot/02_BR-C_1208/weights/best.pt",
             "imgsz": 1024,
-            "threshold": 0.5,
-            "iou_threshold": 0.5,
+            "threshold": 0.3,
+            "iou_threshold": 0.3,
             "device": None,
 
             # GUI: overlap 좌우 5%, 상하 0%
