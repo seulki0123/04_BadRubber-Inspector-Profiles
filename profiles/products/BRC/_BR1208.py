@@ -97,20 +97,20 @@ def build_profile(checkpoint_root: str) -> Profile:
                 "classes": _BIG_SEGMENT_CLASSES,
             },
         ],
-        dot_detector1={
-            "checkpoint": f"{root}/defect/detect/weights/BR/dot/04-18/best.pt",
-            "imgsz": 2048,
-            "threshold": 0.3,
-        },
-        dot_cluster={
-            "checkpoints_path": f"{root}/defect/classify/weights/BR/03_BR-dot-add1-2604009.pt",
-            "threshold": 0.7,
-        },
+        # dot_detector1={
+        #     "checkpoint": f"{root}/defect/detect/weights/BR/dot/04-18/best.pt",
+        #     "imgsz": 2048,
+        #     "threshold": 0.3,
+        # },
+        # dot_cluster={
+        #     "checkpoints_path": f"{root}/defect/classify/weights/BR/03_BR-dot-add1-2604009.pt",
+        #     "threshold": 0.7,
+        # },
         tile_detector={
-            "checkpoint": f"{root}/defect/segment/weights/BR-C/dot/02_BR-C_1208/weights/best.pt",
+            "checkpoint": f"{root}/defect/segment/weights/BR-C/dot/06_BR-C_1208_dot/weights/best.pt",
             "imgsz": 1024,
-            "threshold": 0.3,
-            "iou_threshold": 0.3,
+            "threshold": 0.45,
+            "iou_threshold": 0.45,
             "device": None,
 
             # GUI: overlap 좌우 5%, 상하 0%
