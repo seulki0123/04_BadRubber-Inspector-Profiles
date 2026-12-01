@@ -92,7 +92,7 @@ def build_profile(checkpoint_root: str) -> Profile:
             "threshold": 0.25,
         },
         tile_detector={
-            "checkpoint": f"{root}/defect/segment/weights/NBR/6240/01_6240_dot/weights/best.pt",
+            "checkpoint": f"{root}/defect/segment/weights/NBR/dot/6250/01_NBR_6250_dot/weights/best.pt",
             "imgsz": 1024,
             "threshold": 0.5,
             "iou_threshold": 0.5,
