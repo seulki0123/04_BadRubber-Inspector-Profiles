@@ -71,8 +71,8 @@ _SEGMENT_CLASSES = {
 }
 
 _BIG_SEGMENT_CLASSES = {
-    0: {"description": "wet", "name": "wet", "color": None, "pass": False, "conf": 0.6},
-    1: {"description": "other-rubber", "name": "other-rubber", "color": None, "pass": False, "conf": 0.8},
+    0: {"description": "wet", "name": "wet", "color": None, "pass": False, "conf": 0.4},
+    1: {"description": "other-rubber", "name": "other-rubber", "color": None, "pass": False, "conf": 0.4},
 }
 
 def build_profile(checkpoint_root: str) -> Profile:
@@ -88,16 +88,16 @@ def build_profile(checkpoint_root: str) -> Profile:
         },
         segmenter=[
             {
-                "checkpoint": f"{root}/defect/segment/weights/BR-B/F1038/01_F1038/weights/best.pt",
+                "checkpoint": f"{root}/defect/segment/weights/BR-B/F1038/02_F1038/weights/best.pt",
                 "imgsz": 640,
-                "threshold": 0.45,
+                "threshold": 0.5,
                 "target": "crop",
                 "classes": _SEGMENT_CLASSES,
             },
             {
                 "checkpoint": f"{root}/defect/segment_big/SSBR/F1038/01_F1038/weights/best.pt",
                 "imgsz": 256,
-                "threshold": 0.25,
+                "threshold": 0.4,
                 "target": "full",
                 "classes": _BIG_SEGMENT_CLASSES,
             },
