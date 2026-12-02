@@ -66,8 +66,8 @@ _CLUSTER_CLASSES = {
 }
 
 _SEGMENT_CLASSES = {
-    0: {"description": "other-rubber", "name": "other-rubber", "color": None, "pass": False},
-    1: {"description": "wet",          "name": "wet",          "color": None, "pass": False},
+    0: {"description": "wet",          "name": "wet",          "color": None, "pass": False},
+    1: {"description": "other-rubber", "name": "other-rubber", "color": None, "pass": False},
 }
 
 _BIG_SEGMENT_CLASSES = {
