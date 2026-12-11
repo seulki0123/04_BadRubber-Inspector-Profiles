@@ -85,13 +85,13 @@ def build_profile(checkpoint_root: str) -> Profile:
             {
                 "checkpoint": f"{root}/defect/segment/weights/BR-C/G1/hm_0803/weights/best.pt",
                 "imgsz": 640,
-                "threshold": 0.8,
+                "threshold": 0.9,
                 "target": "crop",
                 "classes": _SEGMENT_CLASSES,
             },
             {
-                "checkpoint": f"{root}/defect/segment_big/BR-C/1208/04_1208/weights/best.pt",
-                "imgsz": 256,
+                "checkpoint": f"{root}/defect/segment_big/weights/BR-C/1208/06_BR-C_1208_big_640/weights/best.pt",
+                "imgsz": 640,
                 "threshold": 0.25,
                 "target": "full",
                 "classes": _BIG_SEGMENT_CLASSES,
@@ -107,10 +107,10 @@ def build_profile(checkpoint_root: str) -> Profile:
         #     "threshold": 0.7,
         # },
         tile_detector={
-            "checkpoint": f"{root}/defect/segment/weights/BR-C/dot/06_BR-C_1208_dot/weights/best.pt",
+            "checkpoint": f"{root}/defect/segment/weights/BR-C/dot/1208/07_BRC_1208_dot2/weights/best.pt",
             "imgsz": 1024,
-            "threshold": 0.6,
-            "iou_threshold": 0.6,
+            "threshold": 0.4,
+            "iou_threshold": 0.4,
             "device": None,
 
             # GUI: overlap 좌우 5%, 상하 0%
