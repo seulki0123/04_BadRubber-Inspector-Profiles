@@ -27,7 +27,11 @@ _CLASSIFY_CLASSES = {
 _SEGMENT_CLASSES = {
     0: {"description": "other-rubber", "name": "other-rubber", "color": None, "pass": False},
     1: {"description": "wet",          "name": "wet",          "color": None, "pass": False},
-    2: {"description": "wet-brown",    "name": "wet",          "color": None, "pass": False},
+}
+
+_BIG_SEGMENT_CLASSES = {
+    0: {"description": "wet",          "name": "wet",          "color": None, "pass": False},
+    1: {"description": "other-rubber", "name": "other-rubber", "color": None, "pass": False},
 }
 
 def build_profile(checkpoint_root: str) -> Profile:
@@ -42,9 +46,20 @@ def build_profile(checkpoint_root: str) -> Profile:
             "imgsz": 640,
             "threshold": 0.0,
         },
-        segmenter={
-            "checkpoint": f"{root}/defect/segment/weights/SSBR/G2-F3626Y+2550H/12_10-2+112/weights/best.pt",
-            "imgsz": 640,
-            "threshold": 0.25,
-        },
+        segmenter=[
+            {
+                "checkpoint": f"{root}/defect/segment/weights/SSBR/G2-F3626Y+2550H/12_10-2+11/weights/best.pt",
+                "imgsz": 640,
+                "threshold": 0.9,
+                "target": "crop",
+                "classes": _SEGMENT_CLASSES,
+            },
+            {
+                "checkpoint": f"{root}/defect/segment_big/weights/BR-A/F3626Y/02_F3626Y_big/weights/best_server_py310.pt",
+                "imgsz": 640,
+                "threshold": 0.25,
+                "target": "full",
+                "classes": _BIG_SEGMENT_CLASSES,
+            },
+        ],
     )
