@@ -66,8 +66,13 @@ _CLUSTER_CLASSES = {
 }
 
 _SEGMENT_CLASSES = {
-    0: {"description": "wet",          "name": "wet",          "color": None, "pass": False},
-    1: {"description": "other-rubber", "name": "other-rubber", "color": None, "pass": False},
+    0: {"description": "wet",          "name": "wet",          "color": None, "pass": False, "conf": 0.45},
+    1: {"description": "other-rubber", "name": "other-rubber", "color": None, "pass": False, "conf": 0.50},
+}
+
+_BIG_SEGMENT_CLASSES = {
+    0: {"description": "wet", "name": "wet", "color": None, "pass": False, "conf": 0.45},
+    1: {"description": "other-rubber", "name": "other-rubber", "color": None, "pass": False, "conf": 0.70},
 }
 
 def build_profile(checkpoint_root: str) -> Profile:
@@ -81,9 +86,20 @@ def build_profile(checkpoint_root: str) -> Profile:
             "checkpoints_path": f"{root}/defect/classify/weights/SSBR/G1-F0010+F1038+F1810+M0511/DINOv2_(F0010+F1038+F1810+M0511).pt",
             "threshold": 0.2,
         },
-        segmenter={
-            "checkpoint": f"{root}/defect/segment/weights/BR-B/F2743/02_F2743/weights/best.pt",
-            "imgsz": 640,
-            "threshold": 0.25,
-        },
+        segmenter=[
+            {
+                "checkpoint": f"{root}/defect/segment/weights/BR-B/F2743/03_F2743/weights/best.pt",
+                "imgsz": 640,
+                "threshold": 0.25,
+                "target": "crop",
+                "classes": _SEGMENT_CLASSES,
+            },
+            {
+                "checkpoint": f"{root}/defect/segment_big/weights/BR-B/F2743/08_BR-B_F2743_big/weights/best.pt",
+                "imgsz": 640,
+                "threshold": 0.25,
+                "target": "full",
+                "classes": _BIG_SEGMENT_CLASSES,
+            },
+        ],
     )
