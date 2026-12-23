@@ -41,9 +41,26 @@ def build_profile(checkpoint_root: str) -> Profile:
             "imgsz": 640,
             "threshold": 0.0,
         },
-        segmenter={
-            "checkpoint": f"{root}/defect/segment/weights/BR-A/F3626E/01_F3626E/weights/best.pt",
+        bgremover={
+            **base.bgremover,
+            "checkpoint": f"{root}/defect/rmbg/weights/_intergrated/full-line/rmbg_0709/weights/best.pt",
             "imgsz": 640,
-            "threshold": 0.25,
+            "mask_mode": "raw",
         },
+        segmenter=[
+            {
+                "checkpoint": f"{root}/defect/segment/weights/BR-A/F3626E/01_F3626E/weights/best.pt",
+                "imgsz": 640,
+                "threshold": 0.25,
+                "target": "crop",
+                "classes": _SEGMENT_CLASSES,
+            },
+            {
+                "checkpoint": f"{root}/defect/segment_big/weights/BR-A/F3626E/04_BRA_F3626E_big/weights/best.pt",
+                "imgsz": 640,
+                "threshold": 0.25,
+                "target": "full",
+                "classes": _SEGMENT_CLASSES,
+            },
+        ],
     )
